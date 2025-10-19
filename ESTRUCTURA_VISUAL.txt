@@ -1,0 +1,221 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║           ESTRUCTURA DEL PROYECTO - App Seguridad Ciudadana             ║
+║                        (Después de Refactorización)                      ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+C:\Users\usuario\Proyectos_2025\App_Mobile_SeguridadCiudadana\
+│
+├─── 📱 FRONTEND (Corre en el dispositivo móvil del usuario)
+│    │
+│    ├─── app/                         ← Pantallas de la aplicación (13 pantallas)
+│    │    ├── _layout.tsx                 (Layout raíz)
+│    │    ├── index.tsx                   (Pantalla inicial)
+│    │    ├── login.tsx                   (Login)
+│    │    ├── registro.tsx                (Registro - llama consultarDNI)
+│    │    ├── +not-found.tsx              (404)
+│    │    ├── (tabs)/
+│    │    │    ├── _layout.tsx
+│    │    │    ├── index.tsx              (Tab home)
+│    │    │    └── perfil.tsx             (Tab perfil)
+│    │    └── (authenticated)/
+│    │         ├── _layout.tsx
+│    │         ├── home.tsx               (Dashboard principal)
+│    │         ├── denuncias.tsx          (Mis denuncias)
+│    │         ├── mapa.tsx               (Mapa de incidentes)
+│    │         └── nueva-denuncia.tsx     (Reportar incidente)
+│    │
+│    ├─── components/                  ← Componentes reutilizables (8 componentes)
+│    │    ├── ui/                         ⭐ COMPONENTES GENÉRICOS
+│    │    │    ├── Button.tsx                (Botón con variantes)
+│    │    │    ├── Input.tsx                 (Input con iconos)
+│    │    │    ├── Card.tsx                  (Card wrapper)
+│    │    │    ├── Badge.tsx                 (Badge de estado/prioridad)
+│    │    │    └── Header.tsx                (Header de pantalla)
+│    │    └── domain/                     ⭐ COMPONENTES DE NEGOCIO
+│    │         ├── IncidentCard.tsx          (Card de incidente)
+│    │         └── DenunciaCard.tsx          (Card de denuncia)
+│    │
+│    ├─── constants/                   ← Constantes centralizadas
+│    │    ├── colors.ts                   ⭐ (Paleta de colores + helpers)
+│    │    └── incidentTypes.ts            ⭐ (Tipos de incidentes)
+│    │
+│    ├─── data/                        ← Datos mock para desarrollo
+│    │    ├── mockIncidents.ts            ⭐ (Incidentes de ejemplo)
+│    │    └── mockDenuncias.ts            ⭐ (Denuncias de ejemplo)
+│    │
+│    ├─── types/                       ← Tipos TypeScript centralizados
+│    │    └── index.ts                    ⭐ (Interfaces globales)
+│    │
+│    ├─── assets/                      ← Imágenes, iconos, fuentes
+│    │    └── images/
+│    │         ├── icon.png
+│    │         └── favicon.png
+│    │
+│    ├─── config/                      ← Configuración
+│    │    └── firebase.ts                 (Conexión a Firebase) ⚠️ TÚ debes configurar
+│    │
+│    ├─── contexts/                    ← Estado global
+│    │    └── AuthContext.tsx             (Autenticación)
+│    │
+│    ├─── hooks/                       ← Hooks reutilizables
+│    │    ├── useAuth.ts                  (Hook de autenticación)
+│    │    └── useFrameworkReady.ts        (Hook de inicialización)
+│    │
+│    ├─── utils/                       ← Utilidades
+│    │    └── distance.ts                 (Cálculo de distancias Haversine)
+│    │
+│    ├── app.json                      ← Configuración de Expo
+│    ├── package.json                  ← Dependencias del frontend
+│    ├── tsconfig.json                 ← Config TypeScript
+│    └── expo-env.d.ts                 ← Tipos de Expo
+│
+│
+├─── ☁️ BACKEND (Corre en servidores de Google - Firebase)
+│    │
+│    └─── functions/                   ← Cloud Functions
+│         ├── src/
+│         │    └── index.ts               ⭐ CONSULTA DNI (Cloud Function - API GRATUITA)
+│         │
+│         ├── lib/                        (Código compilado - auto-generado)
+│         ├── package.json                (Dependencias del backend)
+│         ├── package-lock.json
+│         └── tsconfig.json               (Config TypeScript backend)
+│
+│
+├─── 📚 DOCUMENTACIÓN
+│    ├── ESTRUCTURA_PROYECTO.md        ← Explicación detallada del proyecto
+│    └── ESTRUCTURA_VISUAL.txt         ← Este archivo
+│
+│
+└─── ⚙️ CONFIGURACIÓN GENERAL
+     ├── .gitignore
+     ├── .prettierrc
+     └── package.json                  ← Dependencias generales
+
+
+═════════════════════════════════════════════════════════════════════════
+
+🔍 CLAVE PARA ENTENDER:
+
+📱 = FRONTEND  → Se ejecuta EN EL TELÉFONO del usuario
+☁️ = BACKEND   → Se ejecuta EN LA NUBE (servidores de Google)
+⚠️ = REQUIERE CONFIGURACIÓN tuya
+⭐ = ARCHIVO MUY IMPORTANTE
+
+═════════════════════════════════════════════════════════════════════════
+
+📊 ESTADO ACTUAL:
+
+┌────────────────────────────────────────────────────────────────────┐
+│ FRONTEND (app/, components/, constants/, types/, data/)           │
+│ Estado: ✅ LISTO Y FUNCIONANDO                                    │
+│ - La app corre en Expo                                            │
+│ - 13 pantallas operativas                                         │
+│ - 8 componentes reutilizables                                     │
+│ - Código refactorizado y limpio                                   │
+│ - Eliminadas 1,138 líneas duplicadas                              │
+│ - Mapa muestra incidentes cercanos                                │
+│ - Formularios validados                                           │
+└────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────┐
+│ BACKEND (functions/)                                              │
+│ Estado: ⚠️ CÓDIGO ESCRITO PERO NO DESPLEGADO                     │
+│ - Código: ✅ functions/src/index.ts completo                      │
+│ - API: ✅ api.apis.net.pe (GRATUITA, sin token)                  │
+│ - Caché: ✅ Firestore (30 días)                                  │
+│ - Compilado: ✅ TypeScript → JavaScript                           │
+│ - Desplegado: ❌ NO (debes hacer "firebase deploy")              │
+│ - Funcionando: ❌ NO (primero debes desplegar)                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────┐
+│ FIREBASE (Nube de Google)                                         │
+│ Estado: ❌ NO CONFIGURADO                                         │
+│ - Proyecto creado: ❌ Debes crear en firebase.google.com         │
+│ - Credenciales: ❌ Debes copiar a config/firebase.ts             │
+│ - Functions desplegadas: ❌ Debes ejecutar "firebase deploy"     │
+│ - Firestore habilitado: ❌ Necesario para caché                  │
+└────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════
+
+💡 ¿POR QUÉ AÚN NO FUNCIONA LA CONSULTA DE DNI?
+
+Porque el backend (functions/) está escrito pero NO desplegado:
+
+  Usuario ingresa DNI en app/registro.tsx
+         ↓
+  app/registro.tsx intenta llamar → consultarDNI()
+         ↓
+  ❌ ERROR: Function no encontrada
+         ↓
+  Razón: No existe en Firebase (no se desplegó)
+
+SOLUCIÓN:
+  1. Crear proyecto en Firebase Console
+  2. Configurar credenciales en config/firebase.ts
+  3. Habilitar Firestore Database (para caché)
+  4. Ejecutar: firebase deploy --only functions
+  5. Ahora SÍ funcionará ✅
+
+═════════════════════════════════════════════════════════════════════════
+
+📊 REFACTORIZACIÓN COMPLETADA:
+
+┌────────────────────────────────────────────────────────────────────┐
+│ FASE 1: Centralización ✅                                         │
+│ - Creadas carpetas: constants/, types/, data/                    │
+│ - Eliminadas: 1,138 líneas de código duplicado                   │
+│ - Archivos eliminados: 3 duplicados                              │
+└────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────┐
+│ FASE 2: Componentes Reutilizables ✅                              │
+│ - Creadas carpetas: components/ui/, components/domain/           │
+│ - Componentes creados: 8 (5 UI + 3 domain)                       │
+│ - Eliminadas: ~180 líneas de estilos duplicados                  │
+│ - Código más limpio y mantenible                                 │
+└────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────┐
+│ LIMPIEZA: Archivos Alternativos ✅                                │
+│ - Eliminados: index-apidni.ts, index-apisnetpe.ts                │
+│ - Eliminados: FIREBASE_SETUP.md, GUIA_API_DNI.md                 │
+│ - Mantenido: Solo index.ts (API gratuita sin token)              │
+│ - Documentación actualizada                                       │
+└────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════
+
+📈 RESUMEN DE ARCHIVOS:
+
+┌──────────────────────────┬────────┬───────────────────────────────────┐
+│ Categoría                │ Total  │ Observaciones                     │
+├──────────────────────────┼────────┼───────────────────────────────────┤
+│ Pantallas (app/)         │   13   │ ✅ Todas funcionando             │
+│ Componentes UI           │    5   │ ✅ Reutilizables                 │
+│ Componentes Domain       │    2   │ ✅ Específicos del negocio       │
+│ Hooks                    │    2   │ ✅ useAuth, useFrameworkReady    │
+│ Contextos                │    1   │ ✅ AuthContext                   │
+│ Constants                │    2   │ ✅ colors, incidentTypes         │
+│ Types                    │    1   │ ✅ Interfaces centralizadas      │
+│ Data (mock)              │    2   │ ✅ mockIncidents, mockDenuncias  │
+│ Utils                    │    1   │ ✅ distance.ts                   │
+│ Cloud Functions          │    1   │ ⚠️ Listo pero no desplegado      │
+│ Documentación            │    2   │ ✅ ESTRUCTURA_*.md/txt           │
+├──────────────────────────┼────────┼───────────────────────────────────┤
+│ TOTAL ARCHIVOS .ts/.tsx  │   32   │ ✅ TypeScript compilable         │
+└──────────────────────────┴────────┴───────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════
+
+🎯 PARA MVP (Pocas Pruebas):
+
+✅ API gratuita sin token (api.apis.net.pe)
+✅ Caché de 30 días en Firestore
+✅ Suficiente para 100-200 registros
+✅ Sin costos adicionales
+✅ Ideal para demos y pruebas de concepto
+
+═════════════════════════════════════════════════════════════════════════

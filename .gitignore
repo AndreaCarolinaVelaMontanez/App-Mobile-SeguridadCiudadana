@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# Debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# Local env files
+.env*.local
+.env
+
+# TypeScript
+*.tsbuildinfo
+
+# Firebase Functions
+functions/lib/
+functions/.runtimeconfig.json
+.firebase/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+nul
+
+# React Native
+.gradle/
+local.properties
+*.iml
+.cxx/
+
+# Android
+android/app/build/
+android/build/
+android/.gradle/
+android/app/release/
+
+# iOS
+ios/Pods/
+ios/build/
+*.xcworkspace
+!default.xcworkspace
+*.xcuserdata
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+DerivedData/
